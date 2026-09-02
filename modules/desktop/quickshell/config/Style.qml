@@ -19,7 +19,11 @@ Singleton {
 
     readonly property int mediaMaxWidth: 320
 
-    // Popup surface (menus, dialogs).
+    // Notifications.
+    readonly property int notifyWidth: 360
+    readonly property int notifyPad: 10
+    readonly property int notifyTimeout: 5000
+
     readonly property int popupBorderWidth: 1
 
     readonly property int menuMinWidth: 180
