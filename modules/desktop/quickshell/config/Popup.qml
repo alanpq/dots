@@ -39,7 +39,8 @@ PanelWindow {
     }
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: opened ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    // Keyboard focus can consume or race pointer clicks on niri's overlay.
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.namespace: "quickshell-popup"
 
     mask: Region {
@@ -96,13 +97,6 @@ PanelWindow {
                 implicitWidth: childrenRect.width
                 implicitHeight: childrenRect.height
             }
-        },
-
-        // Escape to dismiss (once the overlay has keyboard focus).
-        Item {
-            anchors.fill: parent
-            focus: root.opened
-            Keys.onEscapePressed: root.close()
         }
     ]
 }
