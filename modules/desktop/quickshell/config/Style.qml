@@ -2,8 +2,7 @@ pragma Singleton
 import Quickshell
 import QtQuick
 
-// Static design tokens: spacing, sizes, radii, and animation timings.
-// Colors and fonts live in the stylix-generated Theme singleton.
+// Colors and fonts live in the generated Theme singleton.
 Singleton {
     readonly property int barHeight: 34
     readonly property int gap: 6
