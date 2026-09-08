@@ -35,7 +35,7 @@ PanelWindow {
     NotificationServer {
         id: server
         keepOnReload: false
-        actionsSupported: false
+        actionsSupported: true
         bodySupported: true
         imageSupported: false
 
@@ -68,6 +68,9 @@ PanelWindow {
 
                 RowLayout {
                     id: cardRow
+
+                    // Keep action buttons above the dismiss MouseArea.
+                    z: 1
 
                     anchors {
                         fill: parent
@@ -142,6 +145,21 @@ PanelWindow {
                             wrapMode: Text.WordWrap
                             maximumLineCount: 4
                             elide: Text.ElideRight
+                        }
+                        RowLayout {
+                            id: actionsRow
+
+                            Repeater {
+                                id: actionRepeater
+                                model: card.modelData.actions
+
+                                delegate: Button {
+                                    required property var modelData
+                                    baseColor: Theme.background
+                                    label: modelData.text
+                                    onClicked: modelData.invoke()
+                                }
+                            }
                         }
                     }
                 }
