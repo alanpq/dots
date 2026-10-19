@@ -7,6 +7,27 @@
   }: let
     quickshell = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
+    # Retarget the virtual outputs without disturbing monitor taps. Passive links
+    # let idle sinks suspend; PipeWire configuration still selects the boot target.
+    volRoute = pkgs.writeShellApplication {
+      name = "quickshell-vol-route";
+      runtimeInputs = [pkgs.pipewire pkgs.gawk];
+      text = ''
+        target="''${1:?usage: quickshell-vol-route SINK_NODE_NAME}"
+        pw-link -I -l | awk '
+          /\|->/ { if (keep && $NF ~ /:playback_(FL|FR)$/) print $1; next }
+          /\|<-/ { next }
+          { split($2, a, ":"); n = a[1];
+            keep = (n == "music_output_playback" || n == "chat_output_playback" || n == "default_output_playback") }
+        ' | while read -r id; do
+          pw-link -d "$id" || true
+        done
+        for n in music_output_playback chat_output_playback default_output_playback; do
+          pw-link -P "$n" "$target" || true
+        done
+      '';
+    };
+
     palette = osConfig.theme.colors;
     inherit (osConfig.theme) fonts;
 
@@ -117,7 +138,7 @@
       }
     '';
   in {
-    packages = [quickshell];
+    packages = [quickshell volRoute];
 
     xdg.config.files = {
       # `quickshell -c config` loads shell.qml here; Theme is generated below.
@@ -132,6 +153,7 @@
       "quickshell/config/Brightness.qml".source = ./config/Brightness.qml;
       "quickshell/config/Volume.qml".source = ./config/Volume.qml;
       "quickshell/config/VolumeControls.qml".source = ./config/VolumeControls.qml;
+      "quickshell/config/OutputSelector.qml".source = ./config/OutputSelector.qml;
       "quickshell/config/VolumeSlider.qml".source = ./config/VolumeSlider.qml;
       "quickshell/config/Popup.qml".source = ./config/Popup.qml;
       "quickshell/config/MenuView.qml".source = ./config/MenuView.qml;

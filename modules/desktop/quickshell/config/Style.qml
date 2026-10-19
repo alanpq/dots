@@ -41,4 +41,9 @@ Singleton {
     readonly property int volSliderHeight: 4
     readonly property int volKnobSize: 12
     readonly property int volPctWidth: 44
+
+    // Match the selector width to a slider row.
+    readonly property int volRowWidth: volIconWidth + 2 * volRowSpacing + volSliderWidth + volPctWidth
+    readonly property int volSelectorSpacing: 8
+    readonly property int volSelectorRowVPad: 6
 }

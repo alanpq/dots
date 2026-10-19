@@ -89,4 +89,9 @@ Column {
             icon: modelData.icon
         }
     }
+
+    OutputSelector {
+        current: root.masterSink
+        rowWidth: Style.volRowWidth
+    }
 }
