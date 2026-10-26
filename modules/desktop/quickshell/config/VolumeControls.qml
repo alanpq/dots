@@ -9,12 +9,12 @@ import QtQuick
 Column {
     id: root
 
-    // First sink node matching name/description/nickname (case-exact).
+    // Playback streams can also report isSink and share the sink description.
     function sinkByName(wanted) {
         const nodes = Pipewire.nodes.values;
         for (let i = 0; i < nodes.length; i++) {
             const nd = nodes[i];
-            if (nd.isSink && (nd.name === wanted || nd.description === wanted || nd.nickname === wanted))
+            if (nd.isSink && !nd.isStream && (nd.name === wanted || nd.description === wanted || nd.nickname === wanted))
                 return nd;
         }
         return null;

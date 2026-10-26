@@ -4,15 +4,8 @@ import Quickshell.Services.Pipewire
 import Quickshell.Io
 import QtQuick
 
-// Output-device dropdown for the volume popup. Lists the hardware sinks the
-// virtual outputs can target (every Audio/Sink except the three virtual
-// loopback sinks and the virtual mic sink) and, on selection, re-links all
-// three virtual output playback nodes to the chosen sink via the packaged
-// `quickshell-vol-route` helper. Runtime-only; the NixOS pipewire config still
-// sets the boot-time target.
-//
-// Only unbound-safe node fields are read (name/description/nickname/isSink/id),
-// so the candidate nodes need no PwObjectTracker.
+// Rerouting is runtime-only; NixOS sets the boot-time target.
+// Candidate fields are unbound-safe, so they need no PwObjectTracker.
 Column {
     id: root
 
@@ -34,7 +27,7 @@ Column {
         const nodes = Pipewire.nodes.values;
         for (let i = 0; i < nodes.length; i++) {
             const nd = nodes[i];
-            if (nd.isSink && root.excluded.indexOf(nd.name) === -1)
+            if (nd.isSink && !nd.isStream && root.excluded.indexOf(nd.name) === -1)
                 out.push(nd);
         }
         return out;
