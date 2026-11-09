@@ -20,7 +20,17 @@ PanelWindow {
         precision: SystemClock.Seconds
     }
 
-    // Center cluster: now-playing media.
+    Row {
+        anchors.left: parent.left
+        anchors.leftMargin: Style.gap
+        height: parent.height
+        spacing: Style.gap
+
+        Calendar {
+            panelWindow: panel
+        }
+    }
+
     Row {
         anchors.horizontalCenter: parent.horizontalCenter
         height: parent.height
