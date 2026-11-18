@@ -44,6 +44,14 @@
               hotkey-overlay-title = "App Launcher";
             };
           };
+
+          # FIXME: abstract this
+          "Mod+S" = {
+            spawn = ["vicinae" "deeplink" "vicinae://launch/wm/switch-windows"];
+            parameters = {
+              hotkey-overlay-title = "Window switcher";
+            };
+          };
         }
         // builtins.mapAttrs (_name: mkSimple) {
           "Mod+Tab" = "focus-workspace-previous";
