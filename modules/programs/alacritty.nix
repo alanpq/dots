@@ -57,6 +57,7 @@
           blur = true;
           decorations = "None";
           dynamic_padding = true;
+          dynamic_title = true;
           opacity = 0.6;
         };
       };
