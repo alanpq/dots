@@ -13,12 +13,22 @@ in {
 
     users.mutableUsers = false;
 
+    # shared across hosts; decrypted before users are created
+    sops.secrets."${username}-password" = {
+      sopsFile = ./secrets.yaml;
+      key = "password";
+      neededForUsers = true;
+    };
+
     users.users."${username}" = {
       isNormalUser = true;
       name = "${username}";
       shell = pkgs.zsh;
 
-      password = "temp";
+      hashedPasswordFile = config.sops.secrets."${username}-password".path;
+      # bootstrap fallback: only applied when the user is first created (fresh install
+      # whose host key isn't a sops recipient yet); ignored on every later activation
+      initialPassword = "temp";
 
       extraGroups =
         ["wheel"]

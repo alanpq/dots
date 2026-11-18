@@ -9,6 +9,16 @@ keys:
     - &workpad age1hl2yv5440vfrek5yufdctxyrnndjk4rtjdxt890dxfkxa6t3deaqjp3n8d
 
 creation_rules:
+  # user secrets: shared by every host the user lives on
+  - path_regex: modules/users/alan/secrets\.ya?ml$
+    key_groups:
+      - age:
+          - *chudpad
+          - *theseus
+          - *workpad
+        pgp:
+          - *alan
+
   - path_regex: modules/hosts/chudpad/secrets\.ya?ml$
     key_groups:
       - age:
