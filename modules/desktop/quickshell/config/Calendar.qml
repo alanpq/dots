@@ -116,12 +116,12 @@ Section {
 
     // Align the first tick to the next minute.
     Timer {
-        interval: 60000 - (Date.now() % 60000)
+        interval: 30000 - (Date.now() % 30000)
         running: true
         repeat: true
         onTriggered: {
             root.now = Date.now();
-            interval = 60000;
+            interval = 30000;
         }
     }
 
