@@ -12,6 +12,8 @@ in {
       wireless
       # bluetooth
 
+      nix-ld
+
       fingerprint
 
       clamav
