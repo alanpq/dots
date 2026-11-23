@@ -3,6 +3,7 @@
     environment.systemPackages = with pkgs; [
       git
       git-lfs
+      git-absorb
       lazygit
 
       libnotify
