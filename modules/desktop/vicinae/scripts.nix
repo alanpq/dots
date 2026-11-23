@@ -9,6 +9,7 @@
 
     deps = {
       "change-timezone.sh" = [pkgs.libnotify];
+      "keyboard-layout.sh" = [config.desktop.keyboardLayout.cli];
     };
 
     interpreterFor = name:

@@ -47,6 +47,8 @@
   };
   flake.modules.hjem.niri = {
     osConfig,
+    config,
+    pkgs,
     lib,
     ...
   }: let
@@ -73,5 +75,15 @@
           ./rules.kdl
         ];
     };
+
+    desktop.keyboardLayout = lib.mkIf config.rum.desktops.niri.enable (let
+      niri = lib.getExe config.rum.desktops.niri.package;
+      jq = lib.getExe pkgs.jq;
+      mk = name: text: pkgs.writeShellApplication {inherit name text;};
+    in {
+      list = mk "niri-kbd-list" "${niri} msg --json keyboard-layouts | ${jq} -r '.names[]'";
+      current = mk "niri-kbd-current" "${niri} msg --json keyboard-layouts | ${jq} -r '.current_idx'";
+      set = mk "niri-kbd-set" ''${niri} msg action switch-layout "$1"'';
+    });
   };
 }
