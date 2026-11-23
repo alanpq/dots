@@ -1,8 +1,6 @@
 {inputs, ...}: let
   genericPackages = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
-      comma
-
       git
       git-lfs
       lazygit
@@ -24,6 +22,7 @@ in {
   flake.modules.nixos.cli-tools = {
     imports = with inputs.self.modules.nixos; [
       genericPackages
+      nix-index
       neovim
 
       gnupg
