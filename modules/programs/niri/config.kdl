@@ -31,6 +31,9 @@ blur {
     saturation 1.5
 }
 
+// Runtime override written by the vicinae "Toggle Blur" script.
+include optional=true "~/.local/state/niri/blur.kdl"
+
 layout {
     gaps 6
 
