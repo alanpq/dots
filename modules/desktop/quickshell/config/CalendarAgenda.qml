@@ -1,15 +1,11 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 
-// Calendar dropdown body: a two-pane surface. The left pane lists the whole
-// day's events (one clickable row each; past events dimmed). Clicking a row
-// reveals the right-hand detail sidebar (CalendarEventDetail) for that event;
-// clicking it again hides the sidebar. The source account is shown per row only
-// when more than one account contributes events today.
 Row {
     id: root
 
-    // Today's events, start-sorted (Calendar.agenda).
+    required property Calendar calendar
+
     property var events: []
 
     // Clear stale selections when the list refreshes.
@@ -53,11 +49,13 @@ Row {
                 id: rowBg
                 required property var modelData
 
-                readonly property bool past: Date.parse(modelData.end) <= Date.now()
+                readonly property bool past: Date.parse(modelData.end) <= root.calendar.now
+                readonly property bool ongoing: root.calendar.isOngoing(modelData)
 
                 width: list.width
                 implicitHeight: Math.max(time.implicitHeight, title.implicitHeight) + 2 * Style.calRowVPad
-                color: (rowMouse.containsMouse || root.selected === modelData) ? Theme.selection : "transparent"
+                // Hover/selection wins over the in-progress tint so both stay legible.
+                color: (rowMouse.containsMouse || root.selected === modelData) ? Theme.selection : ongoing ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, Style.calNowTintAlpha) : "transparent"
 
                 Text {
                     id: time
@@ -93,6 +91,7 @@ Row {
                     elide: Text.ElideRight
                     color: rowBg.past ? Theme.muted : Theme.foreground
                     font.family: Theme.monoFamily
+                    font.bold: rowBg.ongoing
                     font.pointSize: Theme.fontSize
                     text: rowBg.modelData.title
                 }

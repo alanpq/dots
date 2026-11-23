@@ -24,7 +24,9 @@ Singleton {
     readonly property int calAgendaColGap: 12
     readonly property int calTimeWidth: 56
     readonly property int calAgendaTitleMaxWidth: 280
-    // Agenda list rows (clickable).
+    readonly property int calNowPadH: 6
+    readonly property int calNowPadV: 3
+    readonly property real calNowTintAlpha: 0.18
     readonly property int calListWidth: 300
     readonly property int calRowHPad: 12
     readonly property int calRowVPad: 5
