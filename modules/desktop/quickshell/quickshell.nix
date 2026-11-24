@@ -195,8 +195,8 @@
       partOf = ["graphical-session.target"];
       bindsTo = ["graphical-session.target"];
       wantedBy = ["graphical-session.target"];
-      # The service PATH excludes the hjem profile, so expose both helpers.
-      path = [volRoute calendarFetch];
+      # The service PATH excludes the hjem profile, so expose both helpers (and busctl for Lock.qml).
+      path = [volRoute calendarFetch pkgs.systemd];
       serviceConfig = {
         Type = "simple";
         ExecStart = "${quickshell}/bin/quickshell -c config";
@@ -205,5 +205,7 @@
         Slice = "session.slice";
       };
     };
+
+    desktop.locker.lockCmd = "${quickshell}/bin/quickshell -c config ipc call lock lock";
   };
 }

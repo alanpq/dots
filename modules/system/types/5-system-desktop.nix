@@ -29,6 +29,7 @@
       vicinae
 
       quickshell
+      swayidle
 
       niri
     ];

@@ -228,8 +228,25 @@ Scope {
         precision: SystemClock.Minutes
     }
 
+    // Mirrors the lock into logind's LockedHint: sleep waits for it, so it's only set once the fade-in
+    // has covered the desktop snapshot.
+    function setLockedHint(locked: bool): void {
+        Quickshell.execDetached(["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1/session/auto", "org.freedesktop.login1.Session", "SetLockedHint", "b", locked ? "true" : "false"]);
+    }
+
+    Timer {
+        id: lockedHintTimer
+        interval: Style.lockFadeDuration
+        onTriggered: root.setLockedHint(true)
+    }
+
     WlSessionLock {
         id: sessionLock
+
+        onSecureChanged: {
+            if (secure)
+                lockedHintTimer.restart();
+        }
 
         onLockedChanged: {
             if (locked) {
@@ -243,6 +260,8 @@ Scope {
                 root.clearStatus();
                 root.unlocking = false;
                 root.snapshots = {};
+                lockedHintTimer.stop();
+                root.setLockedHint(false);
             }
         }
 

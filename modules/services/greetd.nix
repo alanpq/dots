@@ -6,7 +6,7 @@
     ...
   }: let
     inherit (config.desktop.session) command;
-    autoLogin = config.services.displayManager.autoLogin;
+    inherit (config.services.displayManager) autoLogin;
   in {
     services.greetd = {
       enable = true;
