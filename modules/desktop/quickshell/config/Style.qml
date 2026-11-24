@@ -66,4 +66,20 @@ Singleton {
     readonly property int volRowWidth: volIconWidth + 2 * volRowSpacing + volSliderWidth + volPctWidth
     readonly property int volSelectorSpacing: 8
     readonly property int volSelectorRowVPad: 6
+
+    readonly property int lockClockSize: 86
+    readonly property int lockInputWidth: 280
+    readonly property int lockInputPad: 4
+    readonly property int lockDotSpacing: 4
+    readonly property int lockStatusTimeout: 3000
+    readonly property int lockStatusFadeDuration: 180
+    readonly property int lockStatusShift: 6
+    readonly property int lockShakeDistance: 8
+    readonly property int lockShakeStepDuration: 40
+    readonly property int lockFadeDuration: 300
+    readonly property int lockContentShift: 16
+    readonly property int lockCaptureTimeout: 500
+    readonly property int lockDotFadeDuration: 150
+    // Percent: dots grow from / shrink to this size.
+    readonly property int lockDotScale: 60
 }

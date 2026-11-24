@@ -38,6 +38,13 @@
             };
           };
 
+          "Mod+Alt+L" = {
+            spawn = ["quickshell" "-c" "config" "ipc" "call" "lock" "lock"];
+            parameters = {
+              hotkey-overlay-title = "Lock Screen";
+            };
+          };
+
           "Mod+Space" = {
             spawn = lib.strings.splitString " " config.desktop.appLauncher.openCmd;
             parameters = {

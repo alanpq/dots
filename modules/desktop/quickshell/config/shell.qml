@@ -12,4 +12,5 @@ ShellRoot {
     }
 
     Notifications {}
+    Lock {}
 }

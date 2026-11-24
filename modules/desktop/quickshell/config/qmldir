@@ -17,3 +17,4 @@ VolumeSlider VolumeSlider.qml
 Popup Popup.qml
 MenuView MenuView.qml
 Notifications Notifications.qml
+Lock Lock.qml

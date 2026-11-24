@@ -11,6 +11,8 @@
 
       theme
 
+      quickshell
+
       niri
 
       thunar

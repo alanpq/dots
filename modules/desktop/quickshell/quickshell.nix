@@ -1,4 +1,20 @@
 {inputs, ...}: {
+  # PAM services for the lockscreen's PamContexts (Lock.qml). They run in parallel and either unlocks;
+  # keep them single-factor, or pam_fprintd (default when fprintd is enabled) blocks the password stack.
+  flake.modules.nixos.quickshell = {
+    config,
+    lib,
+    ...
+  }: {
+    security.pam.services = {
+      quickshell.fprintAuth = false;
+      quickshell-fingerprint = lib.mkIf config.services.fprintd.enable {
+        unixAuth = false;
+        fprintAuth = true;
+      };
+    };
+  };
+
   flake.modules.hjem.quickshell = {
     pkgs,
     osConfig,
@@ -167,6 +183,7 @@
       "quickshell/config/Popup.qml".source = ./config/Popup.qml;
       "quickshell/config/MenuView.qml".source = ./config/MenuView.qml;
       "quickshell/config/Notifications.qml".source = ./config/Notifications.qml;
+      "quickshell/config/Lock.qml".source = ./config/Lock.qml;
       "quickshell/config/Style.qml".source = ./config/Style.qml;
       "quickshell/config/Theme.qml".text = themeQml;
     };
