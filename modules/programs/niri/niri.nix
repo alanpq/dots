@@ -29,6 +29,7 @@
       enable = true;
       package = inputs.biri.packages.${pkgs.stdenv.hostPlatform.system}.default;
     };
+    desktop.session.command = "niri-session";
     security.polkit.enable = true;
     services.gnome.gnome-keyring.enable = true;
 

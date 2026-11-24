@@ -70,6 +70,11 @@ in {
       ];
     };
 
+    services.displayManager.autoLogin = {
+      enable = true;
+      user = username;
+    };
+
     programs.zsh.enable = true;
   };
 }
