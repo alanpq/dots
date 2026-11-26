@@ -49,6 +49,7 @@
       swayidle
 
       niri
+      niri-laptop
     ];
 
     # Ahead of the 300s autolock (desktop.locker.idleTimeout) as a warning.

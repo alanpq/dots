@@ -18,6 +18,7 @@ input {
     touchpad {
         tap
         natural-scroll
+        drag-lock
     }
 }
 
