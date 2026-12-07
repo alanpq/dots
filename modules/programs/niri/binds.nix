@@ -148,9 +148,9 @@
         }) {
           "XF86AudioRaiseVolume" = ["wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"];
 
-          "XF86AudioLowerVolume" = ["wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"];
-          "XF86AudioMute" = ["wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"];
-          "XF86AudioMicMute" = ["wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"];
+          "XF86AudioLowerVolume" = ["wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"];
+          "XF86AudioMute" = ["wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"];
+          "XF86AudioMicMute" = ["wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"];
 
           "XF86AudioPlay" = ["noctalia-shell ipc call media playPause"];
           "XF86AudioNext" = ["noctalia-shell ipc call media next"];
