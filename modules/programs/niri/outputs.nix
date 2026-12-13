@@ -60,7 +60,7 @@
             }
           '';
         };
-        "DVI-D-1" =
+        "DP-5" =
           place.rightOf "DP-6" {
             width = 1920;
             height = 1080;
