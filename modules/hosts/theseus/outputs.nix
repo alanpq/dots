@@ -1,17 +1,11 @@
 {inputs, ...}: {
-  flake.modules.nixos.theseus.hjem.users.alan.rum.desktops.niri =
-    inputs.self.lib.niriOutputs (place: self: {
+  flake.modules.nixos.theseus.desktop.outputs =
+    inputs.self.lib.outputs (place: self: {
       "DP-6" = {
         width = 1920;
         height = 1080;
         rate = "144.001";
         transform = "90";
-        extra = ''
-          layout {
-            main-axis "vertical"
-            default-column-width { proportion 0.5; }
-          }
-        '';
       };
       "DP-5" =
         place.rightOf "DP-6" {
