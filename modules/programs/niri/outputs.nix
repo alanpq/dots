@@ -1,15 +1,9 @@
-{
-  flake.modules.hjem.niri = {lib, ...}: {
-    rum.desktops.niri = let
+{lib, ...}: {
+  flake.lib.niriOutputs = makeOutputs: let
       realWidth = monitor: (
         if (builtins.elem (monitor.transform or "n") ["90" "270"])
         then monitor.height
         else monitor.width
-      );
-      realHeight = monitor: (
-        if (builtins.elem (monitor.transform or "n") ["90" "270"])
-        then monitor.width
-        else monitor.height
       );
       place = let
         defaultMonitor = {
@@ -35,46 +29,19 @@
       in {
         leftOf = mkPlacer (
           self: other: {
-            x = other.position.x - realWidth self;
+            x = self.position.x - realWidth other + other.position.x;
             y = other.position.y + self.position.y;
           }
         );
         rightOf = mkPlacer (
           self: other: {
-            x = other.position.x + realWidth self;
+            x = self.position.x + realWidth self + other.position.x;
             y = other.position.y + self.position.y;
           }
         );
       };
 
-      outputs = lib.fix (self: {
-        "DP-6" = {
-          width = 1920;
-          height = 1080;
-          rate = "144.001";
-          transform = "90";
-          extra = ''
-            layout {
-              main-axis "vertical"
-              default-column-width { proportion 0.5; }
-            }
-          '';
-        };
-        "DP-5" =
-          place.rightOf "DP-6" {
-            width = 1920;
-            height = 1080;
-            rate = "144.001";
-            position = {
-              x = 0;
-              y = 520;
-            };
-            # rate = "60";
-
-            primary = true;
-          }
-          self;
-      });
+      outputs = lib.fix (makeOutputs place);
     in {
       config = lib.strings.concatStringsSep "\n" (lib.mapAttrsToList (
           output: cfg: let
@@ -94,5 +61,4 @@
         )
         outputs);
     };
-  };
 }
