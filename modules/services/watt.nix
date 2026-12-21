@@ -59,10 +59,6 @@
                   "if" = {is-governor-available = "powersave";};
                   "then" = "powersave";
                 };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = false;
-                };
               };
               "if" = "?discharging";
             }
@@ -85,10 +81,6 @@
                 governor = {
                   "if" = {is-governor-available = "powersave";};
                   "then" = "powersave";
-                };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = false;
                 };
               };
               "if" = {
@@ -127,10 +119,6 @@
                   "if" = {is-governor-available = "powersave";};
                   "then" = "powersave";
                 };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = false;
-                };
               };
               "if" = {
                 is-more-than = 300.0;
@@ -152,10 +140,6 @@
                 governor = {
                   "if" = {is-governor-available = "powersave";};
                   "then" = "powersave";
-                };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = false;
                 };
               };
               "if" = {
@@ -218,10 +202,6 @@
                   "if" = {all = [{is-driver-loaded = "intel_pstate";} {is-energy-performance-preference-available = "performance";}];};
                   "then" = "powersave";
                 };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = true;
-                };
               };
               "if" = {
                 all = [
@@ -257,10 +237,6 @@
                   "if" = {all = [{is-driver-loaded = "intel_pstate";} {is-energy-performance-preference-available = "performance";}];};
                   "then" = "powersave";
                 };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = true;
-                };
               };
               "if" = {
                 all = [
@@ -295,10 +271,6 @@
                   "if" = {is-governor-available = "powersave";};
                   "then" = "powersave";
                 };
-                turbo = {
-                  "if" = "?turbo-available";
-                  "then" = false;
-                };
               };
               "if" = {
                 all = [
@@ -314,6 +286,31 @@
                   "if" = {is-platform-profile-available = "low-power";};
                   "then" = "low-power";
                 };
+              };
+            }
+            {
+              name = "turbo-default";
+              priority = 91;
+              cpu.turbo = {
+                "if" = "?turbo-available";
+                "then" = true;
+              };
+            }
+            {
+              name = "battery-turbo-conservation";
+              priority = 92;
+              "if" = {
+                all = [
+                  "?discharging"
+                  {
+                    is-less-than = 0.8;
+                    value = "%power-supply-charge";
+                  }
+                ];
+              };
+              cpu.turbo = {
+                "if" = "?turbo-available";
+                "then" = false;
               };
             }
             {
