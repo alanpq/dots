@@ -124,6 +124,9 @@ symbol = "package "
 style = "#777777"
 format = "[$symbol$version]($style)"
 
+[nix_shell]
+symbol = "\u2744 "
+
 # ── System modules ────────────────────────────────────────────────
 
 [jobs]
