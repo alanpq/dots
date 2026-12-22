@@ -82,7 +82,7 @@ in {
           };
           terminal = mkOption {
             type = types.int;
-            default = 9;
+            default = 10;
           };
         };
       };
@@ -144,8 +144,8 @@ in {
               name = lib.mkDefault "Poppins";
             };
             monospace = {
-              package = lib.mkDefault pkgs.nerd-fonts.jetbrains-mono;
-              name = lib.mkDefault "JetBrainsMono NF";
+              package = lib.mkDefault pkgs.nerd-fonts.iosevka-term;
+              name = lib.mkDefault "IosevkaTerm NF";
             };
             emoji = {
               package = lib.mkDefault pkgs.noto-fonts-color-emoji;
