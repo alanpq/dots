@@ -2,18 +2,17 @@
   flake.modules.nixos.system-laptop = {
     imports = with inputs.self.modules.nixos; [
       system-cli
+
       desktop
+      theme
+
       watt
       greetd
 
       pipewire
-
       firefox
 
-      theme
-
       quickshell
-
       niri
 
       thunar
