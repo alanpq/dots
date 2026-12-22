@@ -8,7 +8,6 @@
 
       libnotify
 
-      tmux
       eza
       bat
       local.imp
@@ -25,6 +24,8 @@ in {
       genericPackages
       nix-index
       neovim
+
+      tmux
 
       gnupg
     ];
