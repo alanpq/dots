@@ -4,6 +4,7 @@
   flake.modules.nixos.system-cli = {
     imports = with inputs.self.modules.nixos; [
       system-default
+      sysstat
 
       tailscale
       podman
